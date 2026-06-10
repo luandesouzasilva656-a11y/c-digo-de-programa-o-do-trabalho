@@ -1,0 +1,431 @@
+import React, { useState } from 'react';
+
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  Image,
+  FlatList,
+  ImageBackground
+} from 'react-native';
+
+
+
+const FUNDO =
+  "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?q=80&w=1200";
+
+
+
+const animais = [
+  {
+    nome: "Cachorro",
+    tipo: "Doméstico",
+    imagem: "https://super.abril.com.br/wp-content/uploads/2018/05/filhotes-de-cachorro-alcanc3a7am-o-c3a1pice-de-fofura-com-8-semanas1.png?crop=1&resize=1212,909",
+    cuidados: "Passeios diários e água fresca.",
+    alimentos: "Ração, carne cozida, legumes.",
+    proibidos: "Chocolate, cebola, uva.",
+    ambiente: "Casa ou apartamento com espaço."
+  },
+
+  {
+    nome: "Gato",
+    tipo: "Doméstico",
+    imagem: "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2025/09/decifrar-o-que-seu-gato-quer-dizer.jpg?w=1200&h=1200&crop=1",
+    cuidados: "Caixa de areia limpa.",
+    alimentos: "Ração, peixe cozido.",
+    proibidos: "Leite em excesso, cebola.",
+    ambiente: "Ambiente interno seguro."
+  },
+
+  {
+    nome: "Hamster",
+    tipo: "Doméstico",
+    imagem: "https://www.petz.com.br/blog/wp-content/uploads/2020/03/nomes-para-hamster-topo.jpg",
+    cuidados: "Gaiola limpa e exercício.",
+    alimentos: "Sementes, frutas pequenas.",
+    proibidos: "Cítricos e doces.",
+    ambiente: "Gaiola ventilada."
+  },
+
+  {
+    nome: "Coelho",
+    tipo: "Doméstico",
+    imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcYUjd1FYkF04-8Vb7PKI1mGoF2quLPHKjvnR7V4ReZR8UjW-0NJ_kC7q13eISZGoTCLHaDPVbOthhH9QNq-YA0uuS",
+    cuidados: "Feno diário.",
+    alimentos: "Feno, cenoura, verduras.",
+    proibidos: "Industrializados.",
+    ambiente: "Espaço limpo e tranquilo."
+  },
+
+  {
+    nome: "Calopsita",
+    tipo: "Doméstico",
+    imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlYfU71dgcsE7eP9uy20gklJgXa-EEQKjJuA&s",
+    cuidados: "Interação diária.",
+    alimentos: "Sementes, frutas.",
+    proibidos: "Abacate, chocolate.",
+    ambiente: "Gaiola com espaço."
+  },
+
+  {
+    nome: "Iguana",
+    tipo: "Exótico",
+    imagem: "https://static.nationalgeographicbrasil.com/files/styles/image_3200/public/green-iguana.jpg?w=1600&h=1067",
+    cuidados: "Luz UV.",
+    alimentos: "Vegetais e folhas.",
+    proibidos: "Proteína animal.",
+    ambiente: "Terrário quente (28°-32°C)."
+  },
+
+  {
+    nome: "Axolote",
+    tipo: "Exótico",
+    imagem: "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2024/03/Axolote.jpg?w=1200&h=630&crop=1",
+    cuidados: "Água limpa e fria.",
+    alimentos: "Larvas e insetos.",
+    proibidos: "Industrializados.",
+    ambiente: "Aquário frio."
+  },
+
+  {
+    nome: "Tarântula",
+    tipo: "Exótico",
+    imagem: "https://www.zooplus.pt/magazine/wp-content/uploads/2023/03/tarantulas_1.webp",
+    cuidados: "Pouca manipulação.",
+    alimentos: "Insetos.",
+    proibidos: "Comida humana.",
+    ambiente: "Terrário seco."
+  },
+
+  {
+    nome: "Cobra",
+    tipo: "Exótico",
+    imagem: "https://segredosdomundo.r7.com/wp-content/uploads/2022/02/cobra-piton-amarela-e-venenosa-curiosidades-e-tudo-sobre-a-especie-e1645132848270.jpg",
+    cuidados: "Controle de temperatura.",
+    alimentos: "Roedores.",
+    proibidos: "Comida humana.",
+    ambiente: "Terrário aquecido."
+  },
+
+  {
+    nome: "Dragão Barbudo",
+    tipo: "Exótico",
+    imagem: "https://www.petz.com.br/blog/wp-content/uploads/2023/08/Interna-1-dragao-barbudo-ok.jpg",
+    cuidados: "Luz UVB.",
+    alimentos: "Insetos e vegetais.",
+    proibidos: "Insetos venenosos.",
+    ambiente: "Terrário com calor."
+  }
+];
+
+
+
+export default function App() {
+
+  const [tela, setTela] = useState("home");
+  const [tipoSelecionado, setTipoSelecionado] = useState(null);
+  const [animalSelecionado, setAnimalSelecionado] = useState(null);
+
+
+  
+  if (tela === "home") {
+
+    return (
+
+      <ImageBackground
+        source={{ uri: FUNDO }}
+        style={styles.background}
+        resizeMode="cover"
+      >
+
+        <View style={styles.overlay}>
+
+          <View style={styles.wrapper}>
+
+            <Text style={styles.titulo}>
+              Animal Care 🐾
+            </Text>
+
+            <TouchableOpacity
+              style={styles.botao}
+              onPress={() => {
+                setTipoSelecionado("Doméstico");
+                setTela("lista");
+              }}
+            >
+
+              <Text style={styles.textoBotao}>
+                Animais Domésticos
+              </Text>
+
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.botao}
+              onPress={() => {
+                setTipoSelecionado("Exótico");
+                setTela("lista");
+              }}
+            >
+
+              <Text style={styles.textoBotao}>
+                Animais Exóticos
+              </Text>
+
+            </TouchableOpacity>
+
+          </View>
+
+        </View>
+
+      </ImageBackground>
+    );
+  }
+
+
+  
+  if (tela === "lista") {
+
+    const lista = animais.filter(
+      a => a.tipo === tipoSelecionado
+    );
+
+    return (
+
+      <ImageBackground
+        source={{ uri: FUNDO }}
+        style={styles.background}
+        resizeMode="cover"
+      >
+
+        <View style={styles.overlay}>
+
+          <View style={styles.wrapper}>
+
+            <Text style={styles.titulo}>
+              {tipoSelecionado}
+            </Text>
+
+            <FlatList
+              data={lista}
+              numColumns={2}
+              keyExtractor={(item, index) =>
+                index.toString()
+              }
+
+              renderItem={({ item }) => (
+
+                <TouchableOpacity
+                  style={styles.card}
+
+                  onPress={() => {
+                    setAnimalSelecionado(item);
+                    setTela("detalhes");
+                  }}
+                >
+
+                  <Image
+                    source={{ uri: item.imagem }}
+                    style={styles.imagem}
+                  />
+
+                  <Text style={styles.nome}>
+                    {item.nome}
+                  </Text>
+
+                </TouchableOpacity>
+              )}
+            />
+
+            <TouchableOpacity
+              style={styles.voltar}
+              onPress={() => setTela("home")}
+            >
+
+              <Text style={styles.textoVoltar}>
+                ⬅ Voltar
+              </Text>
+
+            </TouchableOpacity>
+
+          </View>
+
+        </View>
+
+      </ImageBackground>
+    );
+  }
+
+
+  
+  if (tela === "detalhes") {
+
+    return (
+
+      <ImageBackground
+        source={{ uri: FUNDO }}
+        style={styles.background}
+        resizeMode="cover"
+      >
+
+        <View style={styles.overlay}>
+
+          <View style={styles.wrapper}>
+
+            <Text style={styles.titulo}>
+              {animalSelecionado.nome}
+            </Text>
+
+            <Image
+              source={{ uri: animalSelecionado.imagem }}
+              style={styles.imagemGrande}
+            />
+
+            <View style={styles.cardDetalhes}>
+
+              <Text style={styles.info}>
+                Tipo: {animalSelecionado.tipo}
+              </Text>
+
+              <Text style={styles.info}>
+                Cuidados: {animalSelecionado.cuidados}
+              </Text>
+
+              <Text style={styles.info}>
+                ✔ Pode comer: {animalSelecionado.alimentos}
+              </Text>
+
+              <Text style={styles.info}>
+                ❌ Não pode: {animalSelecionado.proibidos}
+              </Text>
+
+              <Text style={styles.info}>
+                🌡 Ambiente: {animalSelecionado.ambiente}
+              </Text>
+
+            </View>
+
+            <TouchableOpacity
+              style={styles.voltar}
+              onPress={() => setTela("lista")}
+            >
+
+              <Text style={styles.textoVoltar}>
+                ⬅ Voltar
+              </Text>
+
+            </TouchableOpacity>
+
+          </View>
+
+        </View>
+
+      </ImageBackground>
+    );
+  }
+
+  return null;
+}
+
+
+
+const styles = StyleSheet.create({
+
+  background: {
+    flex: 1,
+    width: '100%',
+    height: '100%'
+  },
+
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 40, 20, 0.75)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 20
+  },
+
+  wrapper: {
+    width: '100%',
+    maxWidth: 500
+  },
+
+  titulo: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: 20,
+    color: '#fff'
+  },
+
+  botao: {
+    width: '100%',
+    padding: 18,
+    borderRadius: 12,
+    marginBottom: 15,
+    backgroundColor: '#14532d'
+  },
+
+  textoBotao: {
+    color: '#fff',
+    fontSize: 18,
+    textAlign: 'center',
+    fontWeight: 'bold'
+  },
+
+  card: {
+    flex: 1,
+    margin: 8,
+    maxWidth: '48%',
+    backgroundColor: 'rgba(255,255,255,0.9)',
+    borderRadius: 15,
+    alignItems: 'center',
+    padding: 10
+  },
+
+  imagem: {
+    width: 100,
+    height: 100,
+    borderRadius: 10
+  },
+
+  imagemGrande: {
+    width: '100%',
+    height: 250,
+    borderRadius: 15,
+    marginBottom: 15
+  },
+
+  nome: {
+    marginTop: 10,
+    fontWeight: 'bold',
+    color: '#14532d'
+  },
+
+  cardDetalhes: {
+    backgroundColor: 'rgba(255,255,255,0.9)',
+    padding: 15,
+    borderRadius: 15
+  },
+
+  info: {
+    fontSize: 15,
+    marginTop: 8,
+    color: '#222'
+  },
+
+  voltar: {
+    marginTop: 20,
+    padding: 15,
+    backgroundColor: '#d1d5db',
+    borderRadius: 10
+  },
+
+  textoVoltar: {
+    textAlign: 'center',
+    fontWeight: 'bold',
+    color: '#111'
+  }
+
+});
